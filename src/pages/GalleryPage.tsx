@@ -38,7 +38,16 @@ export default function GalleryPage() {
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map((item) => (
             <Card key={item.id} className="cursor-pointer overflow-hidden p-0" onClick={() => setSelected(item)}>
-              <img src={item.image_url} alt={item.title} className="h-64 w-full object-cover" />
+              <img
+                src={item.image_url}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+                width={720}
+                height={512}
+                sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+                className="h-64 w-full object-cover"
+              />
               <div className="p-5">
                 <h3 className="font-bold">{item.title}</h3>
                 <p className="mt-2 text-sm text-text-secondary">{item.description || 'Описание отсутствует'}</p>
@@ -50,7 +59,14 @@ export default function GalleryPage() {
       <Modal open={Boolean(selected)} title={selected?.title ?? ''} onClose={() => setSelected(null)}>
         {selected && (
           <div className="space-y-4">
-            <img src={selected.image_url} alt={selected.title} className="max-h-[60vh] w-full rounded-2xl object-cover" />
+            <img
+              src={selected.image_url}
+              alt={selected.title}
+              decoding="async"
+              width={1600}
+              height={1200}
+              className="max-h-[60vh] w-full rounded-2xl object-cover"
+            />
             <p className="text-text-secondary">{selected.description || 'Описание отсутствует'}</p>
             <p className="font-semibold text-brand">{selected.price ? `${Number(selected.price).toLocaleString('ru-RU')} ₸` : 'Цена по запросу'}</p>
           </div>

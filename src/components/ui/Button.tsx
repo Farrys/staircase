@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { Loader2 } from 'lucide-react';
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'danger';
+export type Variant = 'primary' | 'secondary' | 'outline' | 'danger';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -16,6 +16,18 @@ const styles: Record<Variant, string> = {
   danger: 'bg-status-danger text-white hover:opacity-90',
 };
 
+export function getButtonClassName({
+  className = '',
+  variant = 'primary',
+  fullWidth = false,
+}: {
+  className?: string;
+  variant?: Variant;
+  fullWidth?: boolean;
+} = {}) {
+  return `inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${fullWidth ? 'w-full' : ''} ${className}`;
+}
+
 export function Button({
   children,
   className = '',
@@ -27,7 +39,7 @@ export function Button({
 }: PropsWithChildren<ButtonProps>) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={getButtonClassName({ className, variant, fullWidth })}
       disabled={disabled || loading}
       {...props}
     >

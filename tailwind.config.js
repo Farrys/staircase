@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['"Segoe UI"', 'Roboto', '"Noto Sans"', 'Ubuntu', 'Cantarell', 'Arial', 'sans-serif'],
       },
       colors: {
         brand: {

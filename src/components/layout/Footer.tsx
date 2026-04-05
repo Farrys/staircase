@@ -31,10 +31,10 @@ export function Footer() {
         <div>
           <h4 className="font-semibold">Навигация</h4>
           <div className="mt-3 grid gap-2 text-sm text-text-secondary">
-            <Link to="/calculator" className="hover:text-brand">Калькулятор</Link>
-            <Link to="/gallery" className="hover:text-brand">Портфолио</Link>
-            <Link to="/services" className="hover:text-brand">Услуги</Link>
-            <Link to="/contacts" className="inline-flex items-center gap-2 font-semibold text-brand"><MessageCircleMore className="h-4 w-4" /> Связаться с нами</Link>
+            <Link to="/calculator" className="inline-flex min-h-[44px] items-center hover:text-brand">Калькулятор</Link>
+            <Link to="/gallery" className="inline-flex min-h-[44px] items-center hover:text-brand">Портфолио</Link>
+            <Link to="/services" className="inline-flex min-h-[44px] items-center hover:text-brand">Услуги</Link>
+            <Link to="/contacts" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand"><MessageCircleMore className="h-4 w-4" /> Связаться с нами</Link>
           </div>
         </div>
       </div>

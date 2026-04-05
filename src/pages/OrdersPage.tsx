@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ClipboardList } from 'lucide-react';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { getButtonClassName } from '@/components/ui/Button';
 import { StatusBadge, ORDER_STATUS_LABELS } from '@/components/ui/Badge';
 import { Spinner } from '@/components/ui/Spinner';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -21,14 +21,14 @@ export default function OrdersPage() {
           <h1 className="text-3xl font-bold">Мои заказы</h1>
           <p className="mt-2 text-text-secondary">История заказов, параметры проекта и комментарии администратора.</p>
         </div>
-        <Link to="/orders/new"><Button>Новый заказ</Button></Link>
+        <Link to="/orders/new" className={getButtonClassName()}>Новый заказ</Link>
       </div>
       {loading ? <Spinner /> : orders.length === 0 ? (
         <EmptyState
           icon={ClipboardList}
           title="У вас пока нет заказов"
           description="Сначала рассчитайте стоимость, затем оформите заказ в несколько кликов."
-          action={<Link to="/calculator"><Button>Перейти к калькулятору</Button></Link>}
+          action={<Link to="/calculator" className={getButtonClassName()}>Перейти к калькулятору</Link>}
         />
       ) : (
         <div className="space-y-4">

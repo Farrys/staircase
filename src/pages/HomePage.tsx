@@ -13,10 +13,9 @@ import {
 } from 'lucide-react';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { getButtonClassName } from '@/components/ui/Button';
 import { useGallery } from '@/hooks/useGallery';
 import { useReviews } from '@/hooks/useReviews';
-import { Spinner } from '@/components/ui/Spinner';
 
 const benefits = [
   { icon: BadgeCheck, title: 'Опыт', text: 'Производим лестницы под интерьер и конструктив дома, а не по шаблону.' },
@@ -53,6 +52,42 @@ const faqs = [
   },
 ];
 
+function GallerySkeleton() {
+  return (
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {Array.from({ length: 6 }, (_, index) => (
+        <Card key={index} className="overflow-hidden p-0">
+          <div className="h-56 w-full animate-pulse bg-brand-light" />
+          <div className="space-y-3 p-5">
+            <div className="h-5 w-2/3 animate-pulse rounded bg-brand-light" />
+            <div className="h-4 w-full animate-pulse rounded bg-brand-light" />
+            <div className="h-4 w-4/5 animate-pulse rounded bg-brand-light" />
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function ReviewsSkeleton() {
+  return (
+    <div className="grid gap-6 lg:grid-cols-3">
+      {Array.from({ length: 3 }, (_, index) => (
+        <Card key={index} className="min-h-[220px]">
+          <div className="h-6 w-24 animate-pulse rounded bg-brand-light" />
+          <div className="mt-4 h-5 w-1/2 animate-pulse rounded bg-brand-light" />
+          <div className="mt-2 h-4 w-1/3 animate-pulse rounded bg-brand-light" />
+          <div className="mt-5 space-y-2">
+            <div className="h-4 w-full animate-pulse rounded bg-brand-light" />
+            <div className="h-4 w-full animate-pulse rounded bg-brand-light" />
+            <div className="h-4 w-4/5 animate-pulse rounded bg-brand-light" />
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const { items, loading: galleryLoading } = useGallery(6);
   const { reviews, loading: reviewsLoading } = useReviews('approved', 3);
@@ -65,8 +100,8 @@ export default function HomePage() {
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Лестницы на заказ для частных домов и коммерческих пространств</h1>
           <p className="mt-5 max-w-2xl text-lg text-text-secondary">Сайт объединяет сильные стороны лидеров ниши: подробный подбор типа лестницы, быстрый предварительный расчёт, понятные ценовые уровни, каталог материалов и удобные каналы связи.</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link to="/calculator"><Button>Рассчитать стоимость</Button></Link>
-            <Link to="/gallery"><Button variant="outline">Смотреть работы</Button></Link>
+            <Link to="/calculator" className={getButtonClassName()}>Рассчитать стоимость</Link>
+            <Link to="/gallery" className={getButtonClassName({ variant: 'outline' })}>Смотреть работы</Link>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             <Card><p className="text-3xl font-extrabold text-brand">15 мин</p><p className="mt-2 text-sm text-text-secondary">на предварительный расчёт</p></Card>
@@ -119,18 +154,27 @@ export default function HomePage() {
           <Link to="/gallery" className="inline-flex items-center gap-2 text-sm font-semibold text-brand">Смотреть все <ArrowRight className="h-4 w-4" /></Link>
         </div>
         {galleryLoading ? (
-          <Spinner />
+          <GallerySkeleton />
         ) : (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {items.map((item) => (
-              <Card key={item.id} className="overflow-hidden p-0">
-                <img src={item.image_url} alt={item.title} className="h-56 w-full object-cover" />
-                <div className="p-5">
+              <Card key={item.id} className="flex h-full flex-col overflow-hidden p-0">
+                <img
+                  src={item.image_url}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={720}
+                  height={448}
+                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+                  className="h-56 w-full object-cover"
+                />
+                <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-4">
                     <h3 className="font-bold">{item.title}</h3>
                     {item.price && <span className="rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">от {Number(item.price).toLocaleString('ru-RU')} ₸</span>}
                   </div>
-                  <p className="mt-2 text-sm text-text-secondary">{item.description || 'Индивидуальный проект лестницы.'}</p>
+                  <p className="mt-2 flex-1 text-sm text-text-secondary">{item.description || 'Индивидуальный проект лестницы.'}</p>
                 </div>
               </Card>
             ))}
@@ -150,7 +194,7 @@ export default function HomePage() {
               <Card key={step.title}>
                 <div className="flex items-center justify-between">
                   <Icon className="h-8 w-8 text-brand" />
-                  <span className="text-2xl font-extrabold text-brand/20">0{index + 1}</span>
+                  <span aria-hidden="true" className="text-2xl font-extrabold text-brand/80">0{index + 1}</span>
                 </div>
                 <h3 className="mt-4 font-bold">{step.title}</h3>
                 <p className="mt-2 text-sm text-text-secondary">{step.text}</p>
@@ -163,11 +207,11 @@ export default function HomePage() {
       <section className="py-10">
         <h2 className="mb-6 text-2xl font-bold">Отзывы клиентов</h2>
         {reviewsLoading ? (
-          <Spinner />
+          <ReviewsSkeleton />
         ) : (
           <div className="grid gap-6 lg:grid-cols-3">
             {reviews.map((review) => (
-              <Card key={review.id}>
+              <Card key={review.id} className="h-full min-h-[220px]">
                 <div className="text-lg text-brand">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</div>
                 <h3 className="mt-3 font-bold">{review.author_name}</h3>
                 <p className="mt-1 text-xs text-text-secondary">{new Date(review.created_at).toLocaleDateString('ru-RU')}</p>
@@ -194,8 +238,8 @@ export default function HomePage() {
           <h2 className="text-3xl font-bold">Готовы обсудить ваш проект?</h2>
           <p className="mt-3 max-w-2xl text-white/80">Перейдите в калькулятор, подберите конфигурацию и оставьте заявку. Также можно открыть онлайн-поддержку в правом нижнем углу и задать вопрос менеджеру.</p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link to="/calculator"><Button variant="secondary">Перейти к калькулятору</Button></Link>
-            <Link to="/contacts"><Button variant="outline" className="border-white/30 bg-transparent text-brand hover:border-white hover:text-white">Связаться с нами</Button></Link>
+            <Link to="/calculator" className={getButtonClassName({ variant: 'secondary' })}>Перейти к калькулятору</Link>
+            <Link to="/contacts" className={getButtonClassName({ variant: 'outline', className: 'border-white/30 bg-transparent text-white hover:border-white hover:text-white' })}>Связаться с нами</Link>
           </div>
         </section>
       </section>

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Review, ReviewStatus } from '@/types';
 
-export function useReviews(status?: ReviewStatus, limit?: number) {
+export function useReviews(status?: ReviewStatus, limit?: number, enabled = true) {
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
 
   const fetchReviews = useCallback(async () => {
     setLoading(true);
@@ -18,8 +18,13 @@ export function useReviews(status?: ReviewStatus, limit?: number) {
   }, [status, limit]);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
+
     void fetchReviews();
-  }, [fetchReviews]);
+  }, [enabled, fetchReviews]);
 
   return { reviews, loading, refetch: fetchReviews };
 }

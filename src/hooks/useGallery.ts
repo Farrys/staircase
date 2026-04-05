@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { GalleryItem } from '@/types';
 
-export function useGallery(limit?: number) {
+export function useGallery(limit?: number, enabled = true) {
   const [items, setItems] = useState<GalleryItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
 
   const fetchItems = useCallback(async () => {
     setLoading(true);
@@ -17,8 +17,13 @@ export function useGallery(limit?: number) {
   }, [limit]);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
+
     void fetchItems();
-  }, [fetchItems]);
+  }, [enabled, fetchItems]);
 
   return { items, loading, refetch: fetchItems };
 }

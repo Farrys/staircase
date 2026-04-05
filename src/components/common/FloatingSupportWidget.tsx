@@ -43,13 +43,13 @@ export function FloatingSupportWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-3xl border border-border bg-white shadow-soft">
+        <div id="support-widget-panel" className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-3xl border border-border bg-white shadow-soft">
           <div className="flex items-center justify-between bg-brand px-5 py-4 text-white">
             <div>
               <p className="text-sm font-semibold">Онлайн техподдержка</p>
               <p className="text-xs text-white/80">Обычно отвечаем в течение 10–15 минут</p>
             </div>
-            <button onClick={() => setOpen(false)} className="rounded-full p-2 transition hover:bg-white/10">
+            <button aria-label="Закрыть онлайн-поддержку" onClick={() => setOpen(false)} className="rounded-full p-2 transition hover:bg-white/10">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -94,6 +94,8 @@ export function FloatingSupportWidget() {
       )}
 
       <button
+        aria-controls="support-widget-panel"
+        aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className="inline-flex items-center gap-3 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-hover"
       >

@@ -112,15 +112,15 @@ export default function AdminGalleryPage() {
           {loading ? <Spinner /> : items.length === 0 ? <EmptyState icon={Images} title="Работы в галерее не добавлены" action={<Button onClick={openCreate}>Добавить первую работу</Button>} /> : (
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {items.map((item) => (
-                <Card key={item.id} className="overflow-hidden p-0">
+                <Card key={item.id} className="flex h-full flex-col overflow-hidden p-0">
                   <img src={item.image_url} alt={item.title} className="h-56 w-full object-cover" />
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-bold">{item.title}</h3>
                     <p className="mt-2 text-sm text-text-secondary">{item.description || 'Описание отсутствует'}</p>
                     <p className="mt-3 text-sm font-semibold text-brand">{item.price ? `${Number(item.price).toLocaleString('ru-RU')} ₸` : 'Цена по запросу'}</p>
-                    <div className="mt-4 flex gap-3">
-                      <Button variant="outline" onClick={() => openEdit(item)}>Редактировать</Button>
-                      <Button variant="danger" onClick={() => void remove(item.id)}>Удалить</Button>
+                    <div className="mt-auto pt-4 grid grid-cols-2 gap-3">
+                      <Button variant="outline" fullWidth className="min-w-0" onClick={() => openEdit(item)}>Редактировать</Button>
+                      <Button variant="danger" fullWidth className="min-w-0" onClick={() => void remove(item.id)}>Удалить</Button>
                     </div>
                   </div>
                 </Card>
